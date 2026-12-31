@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport-fit=cover agar tampilan aman di HP berponi/notch -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Perencanaan Pembelajaran Kelas IX - Informatika Fase D</title>
+
+    <!-- Tailwind CSS CDN (untuk utilitas posisi ikon dekorasi latar belakang) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Quicksand & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome CDN (untuk ikon dekorasi latar belakang) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================================
+           1. VARIABEL PENGATURAN UTAMA (MUDAH DISESUAIKAN)
+           Cukup ubah kode warna atau ukuran lebar di bagian ini.
+           ========================================================= */
+        :root {
+            --bg-main: #4A7298;                     /* Biru Denim (warna latar utama) */
+            --bg-deep: #3B5F82;                     /* Biru Denim lebih gelap (gradasi bawah) */
+            --panel-bg: rgba(23, 47, 78, 0.42);     /* Latar panel kaca semi-transparan */
+            --card-bg: #1E3A5F;                     /* Biru Navy (warna dasar tombol) */
+            --card-bg-hover: #244670;               /* Biru Navy lebih cerah saat di-hover */
+            --accent-mint: #88D4AB;                 /* Hijau Mint Utama */
+            --accent-mint-light: #A3E4C2;           /* Hijau Mint Cerah (Hover) */
+            --text-muted: #CBD5E1;                  /* Abu-abu terang untuk teks keterangan */
+            --card-glow: rgba(136, 212, 171, 0.28);
+
+            --shell-max-width: 44rem;               /* Lebar maksimal konten utama */
+            --transition-smooth: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Pastikan ukuran padding dan border selalu dihitung konsisten */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;      /* Cadangan untuk browser lama */
+            min-height: 100dvh;     /* Tinggi layar dinamis untuk HP/Tablet */
+            overflow-x: hidden;     /* Mencegah geser ke samping */
+            background-color: var(--bg-main);
+            /* Gradasi halus + pendaran cahaya agar latar tidak datar */
+            background-image:
+                radial-gradient(circle at 50% -8%, rgba(163, 228, 194, 0.2) 0%, transparent 48%),
+                linear-gradient(180deg, #4A7298 0%, var(--bg-deep) 100%);
+            font-family: 'Quicksand', 'Poppins', sans-serif;
+            color: #ffffff;
+        }
+
+        /* =========================================================
+           2. PEMBUNGKUS HALAMAN & POLA TITIK LATAR BELAKANG
+           ========================================================= */
+        .page-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow-x: clip;
+            padding:
+                max(1rem, env(safe-area-inset-top))
+                max(1rem, env(safe-area-inset-right))
+                max(0.9rem, env(safe-area-inset-bottom))
+                max(1rem, env(safe-area-inset-left));
+            padding-block: clamp(1rem, 2.6dvh, 1.9rem);
+            padding-inline: clamp(1rem, 3.5vw, 2.25rem);
+        }
+
+        /* Pola titik tipis di latar belakang (pointer-events: none agar tidak mengganggu klik) */
+        .bg-dot-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+            background-size: 26px 26px;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 90%);
+            -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 90%);
+        }
+
+        .content-shell {
+            width: 100%;
+            max-width: var(--shell-max-width);
+            margin: 0 auto;
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: clamp(0.95rem, 2.2dvh, 1.55rem);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* =========================================================
+           3. HEADER: LOGO, JUDUL & SUB BAB FASE D
+           ========================================================= */
+        .site-header {
+            text-align: center;
+            flex-shrink: 0;
+            animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        }
+
+        .site-logo {
+            display: block;
+            width: 5.5rem;
+            width: clamp(4.15rem, 10.5dvh, 6.5rem);
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto clamp(0.45rem, 1.2dvh, 0.65rem);
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+        }
+
+        .site-title {
+            font-size: 1.75rem;
+            font-size: clamp(1.28rem, 3.3dvh, 2.02rem);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Sub Bab: Informatika – Fase D dengan garis aksen kiri-kanan */
+        .site-subtitle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            font-size: 0.95rem;
+            font-size: clamp(0.84rem, 1.8dvh, 1.05rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1.4;
+            color: #E2E8F0;
+            margin: clamp(0.32rem, 0.9dvh, 0.5rem) auto 0;
+        }
+
+        .site-subtitle::before,
+        .site-subtitle::after {
+            content: "";
+            display: inline-block;
+            width: clamp(1.1rem, 3.5vw, 2.2rem);
+            height: 2px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, transparent, var(--accent-mint));
+            opacity: 0.85;
+        }
+
+        .site-subtitle::after {
+            background: linear-gradient(90deg, var(--accent-mint), transparent);
+        }
+
+        /* =========================================================
+           4. PANEL PEMBUNGKUS DAFTAR DOKUMEN (GLASS CARD)
+           ========================================================= */
+        .menu-panel {
+            width: 100%;
+            margin: auto 0;
+            padding: clamp(0.9rem, 2.1dvh, 1.3rem);
+            border-radius: clamp(1.1rem, 2dvh, 1.45rem);
+            background-color: var(--panel-bg);
+            border: 1px solid rgba(136, 212, 171, 0.3);
+            box-shadow:
+                0 14px 34px rgba(15, 32, 54, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            animation: fadeInUp 0.6s 0.08s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        }
+
+        /* Bilah judul kecil di bagian atas panel */
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: clamp(0.58rem, 1.3dvh, 0.8rem);
+            margin-bottom: clamp(0.68rem, 1.5dvh, 0.9rem);
+            border-bottom: 1px solid rgba(136, 212, 171, 0.22);
+        }
+
+        .panel-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.72rem, 1.4dvh, 0.82rem);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #E2E8F0;
+            margin: 0;
+        }
+
+        .panel-label svg {
+            width: 1.05em;
+            height: 1.05em;
+            color: var(--accent-mint);
+        }
+
+        .panel-count {
+            padding: 0.22rem 0.65rem;
+            border-radius: 9999px;
+            background-color: rgba(136, 212, 171, 0.14);
+            border: 1px solid rgba(136, 212, 171, 0.35);
+            color: var(--accent-mint-light);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.66rem, 1.3dvh, 0.74rem);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* =========================================================
+           5. DAFTAR & DESAIN 6 TOMBOL UNDUH
+           ========================================================= */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(0.62rem, 1.4dvh, 0.85rem);
+            width: 100%;
+        }
+
+        .bento-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: clamp(0.7rem, 1.8vw, 1.05rem);
+            width: 100%;
+            min-height: clamp(3.95rem, 7.6dvh, 4.85rem);
+            padding: clamp(0.68rem, 1.4dvh, 0.92rem) clamp(0.85rem, 2.1vw, 1.25rem);
+            border-radius: clamp(0.85rem, 1.5dvh, 1.05rem);
+            background-color: var(--card-bg);
+            border: 1.75px solid rgba(136, 212, 171, 0.72);
+            box-shadow: 0 5px 14px rgba(11, 24, 42, 0.26);
+            text-decoration: none;
+            color: #ffffff;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition:
+                transform var(--transition-smooth),
+                background-color var(--transition-smooth),
+                border-color var(--transition-smooth),
+                box-shadow var(--transition-smooth);
+            /* Animasi masuk bertahap ('backwards' agar tidak mengganggu efek hover) */
+            animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        }
+
+        /* Jeda kemunculan berurutan untuk 6 tombol (01 - 06) */
+        .bento-card:nth-child(1) { animation-delay: 0.12s; }
+        .bento-card:nth-child(2) { animation-delay: 0.18s; }
+        .bento-card:nth-child(3) { animation-delay: 0.24s; }
+        .bento-card:nth-child(4) { animation-delay: 0.30s; }
+        .bento-card:nth-child(5) { animation-delay: 0.36s; }
+        .bento-card:nth-child(6) { animation-delay: 0.42s; }
+
+        /* Garis aksen mint vertikal di sisi kiri saat tombol di-hover */
+        .bento-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 18%;
+            bottom: 18%;
+            width: 4px;
+            border-radius: 0 4px 4px 0;
+            background-color: var(--accent-mint-light);
+            transform: scaleY(0);
+            transition: transform var(--transition-smooth);
+            pointer-events: none;
+        }
+
+        /* Efek kilau cahaya halus melintasi kartu */
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 55%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                rgba(163, 228, 194, 0.14) 50%,
+                transparent 100%
+            );
+            transform: translateX(-180%) skewX(-20deg);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        /* Wadah ikon utama di sebelah kiri */
+        .btn-icon-wrapper {
+            flex-shrink: 0;
+            position: relative;
+            width: clamp(2.6rem, 5.4dvh, 3.15rem);
+            height: clamp(2.6rem, 5.4dvh, 3.15rem);
+            border-radius: clamp(0.65rem, 1.15dvh, 0.85rem);
+            background: linear-gradient(135deg, rgba(136, 212, 171, 0.2), rgba(136, 212, 171, 0.08));
+            border: 1px solid rgba(136, 212, 171, 0.38);
+            color: var(--accent-mint);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition:
+                transform var(--transition-smooth),
+                background-color var(--transition-smooth),
+                border-color var(--transition-smooth),
+                color var(--transition-smooth);
+        }
+
+        .menu-icon-svg {
+            width: 54%;
+            height: 54%;
+            display: block;
+            transition: transform var(--transition-smooth);
+        }
+
+        /* Nomor urut kecil di sudut ikon (01 - 06) */
+        .btn-number {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 1.15rem;
+            height: 1.15rem;
+            padding: 0 0.2rem;
+            border-radius: 9999px;
+            background-color: var(--accent-mint);
+            color: var(--card-bg);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.56rem;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Area teks judul & keterangan singkat */
+        .btn-text-wrap {
+            flex: 1 1 auto;
+            min-width: 0;
+            text-align: left;
+        }
+
+        .btn-title {
+            font-size: clamp(0.83rem, 1.75dvh, 1rem);
+            font-weight: 700;
+            line-height: 1.3;
+            color: #ffffff;
+            margin: 0;
+            overflow-wrap: break-word;
+        }
+
+        .btn-meta {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.36rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.65rem, 1.25dvh, 0.74rem);
+            font-weight: 500;
+            color: var(--text-muted);
+            margin: 0.18rem 0 0;
+            line-height: 1.3;
+        }
+
+        .btn-meta-dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 9999px;
+            background-color: var(--accent-mint);
+            opacity: 0.85;
+            flex-shrink: 0;
+        }
+
+        /* Lencana keterangan "Unduh" + simbol panah unduh di ujung kanan */
+        .btn-download {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.48rem 0.88rem;
+            border-radius: 9999px;
+            background-color: rgba(136, 212, 171, 0.14);
+            border: 1.5px solid rgba(136, 212, 171, 0.55);
+            color: var(--accent-mint-light);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.72rem, 1.35dvh, 0.82rem);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            line-height: 1;
+            white-space: nowrap;
+            transition:
+                transform var(--transition-smooth),
+                background-color var(--transition-smooth),
+                border-color var(--transition-smooth),
+                color var(--transition-smooth),
+                box-shadow var(--transition-smooth);
+        }
+
+        .download-icon-svg {
+            width: 1.05em;
+            height: 1.05em;
+            display: block;
+            flex-shrink: 0;
+            transition: transform var(--transition-smooth);
+        }
+
+        /* Petunjuk singkat di bawah daftar tombol */
+        .panel-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            margin: clamp(0.68rem, 1.4dvh, 0.92rem) 0 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.66rem, 1.25dvh, 0.75rem);
+            color: var(--text-muted);
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .panel-hint svg {
+            width: 0.95rem;
+            height: 0.95rem;
+            color: var(--accent-mint);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           6. ANIMASI INTERAKTIF (HOVER, FOKUS, KLIK & RIPPLE)
+           ========================================================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Efek hover khusus perangkat dengan kursor/mouse */
+        @media (hover: hover) {
+            .bento-card:hover {
+                transform: translateY(-3px);
+                background-color: var(--card-bg-hover);
+                border-color: var(--accent-mint-light);
+                box-shadow:
+                    0 12px 24px rgba(10, 22, 38, 0.36),
+                    0 0 16px var(--card-glow);
+            }
+
+            .bento-card:hover::before {
+                transform: translateX(260%) skewX(-20deg);
+            }
+
+            .bento-card:hover::after {
+                transform: scaleY(1);
+            }
+
+            .bento-card:hover .btn-icon-wrapper {
+                transform: scale(1.06) rotate(-3deg);
+                border-color: var(--accent-mint-light);
+                color: var(--accent-mint-light);
+            }
+
+            .bento-card:hover .btn-download {
+                background-color: var(--accent-mint-light);
+                border-color: var(--accent-mint-light);
+                color: var(--card-bg);
+                box-shadow: 0 4px 12px rgba(136, 212, 171, 0.3);
+            }
+
+            .bento-card:hover .download-icon-svg {
+                transform: translateY(1.5px);
+            }
+        }
+
+        /* Fokus navigasi keyboard (tombol Tab) */
+        .bento-card:focus-visible {
+            outline: 2.5px solid var(--accent-mint-light);
+            outline-offset: 2px;
+            background-color: var(--card-bg-hover);
+            box-shadow: 0 0 14px var(--card-glow);
+        }
+
+        /* Efek tekan saat diklik atau disentuh */
+        .bento-card:active,
+        .bento-card.is-pressed {
+            transform: scale(0.985);
+            background-color: var(--card-bg-hover);
+            border-color: var(--accent-mint-light);
+            transition-duration: 0.1s;
+        }
+
+        .bento-card:active .btn-download,
+        .bento-card.is-pressed .btn-download {
+            background-color: var(--accent-mint);
+            border-color: var(--accent-mint);
+            color: var(--card-bg);
+        }
+
+        /* Efek gelombang klik (Ripple) */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(136, 212, 171, 0.32);
+            transform: scale(0);
+            animation: ripple-anim 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-anim {
+            to {
+                transform: scale(3.5);
+                opacity: 0;
+            }
+        }
+
+        /* Notifikasi Toast (muncul jika tautan masih sementara) */
+        .toast-notice {
+            position: fixed;
+            left: 50%;
+            bottom: max(1.25rem, env(safe-area-inset-bottom));
+            transform: translate(-50%, 1.2rem);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            max-width: min(92vw, 28rem);
+            padding: 0.72rem 1.05rem;
+            border-radius: 0.85rem;
+            background-color: #132842;
+            border: 1px solid var(--accent-mint);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            line-height: 1.4;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast-notice.is-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .toast-notice svg {
+            width: 1.15rem;
+            height: 1.15rem;
+            color: var(--accent-mint);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           7. FOOTER & DEKORASI LATAR BELAKANG
+           ========================================================= */
+        .site-footer {
+            padding-top: clamp(0.55rem, 1.3dvh, 0.9rem);
+            border-top: 1px solid rgba(136, 212, 171, 0.28);
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .footer-text {
+            font-size: clamp(0.68rem, 1.4dvh, 0.86rem);
+            font-weight: 700;
+            color: #E2E8F0;
+            opacity: 0.88;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+
+        .bg-float-item {
+            position: fixed;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.13;
+            animation: floatAnimation 12s infinite ease-in-out;
+            color: #FFFFFF;
+            z-index: 0;
+        }
+
+        @keyframes floatAnimation {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(7deg); }
+        }
+
+        /* =========================================================
+           8. BREAKPOINT RESPONSIF (HP KECIL, TABLET, PC & LANDSCAPE)
+           ========================================================= */
+        /* Ponsel sempit: letakkan tombol Unduh rapi di bawah judul agar teks lega */
+        @media (max-width: 460px) {
+            .menu-panel {
+                padding: 0.85rem;
+            }
+            .bento-card {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                grid-template-areas:
+                    "icon text"
+                    "icon download";
+                column-gap: 0.78rem;
+                row-gap: 0.5rem;
+                align-items: start;
+                padding: 0.8rem 0.85rem;
+            }
+            .btn-icon-wrapper {
+                grid-area: icon;
+                align-self: center;
+            }
+            .btn-text-wrap {
+                grid-area: text;
+            }
+            .btn-download {
+                grid-area: download;
+                justify-self: start;
+                padding: 0.36rem 0.78rem;
+                font-size: 0.72rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            :root {
+                --shell-max-width: 46rem;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            :root {
+                --shell-max-width: 50rem;
+            }
+            .site-logo {
+                width: clamp(5rem, 11dvh, 7rem);
+            }
+        }
+
+        /* HP / Layar Pendek Mendatar (Landscape): 6 tombol menjadi Grid 2x3 */
+        @media (max-height: 540px) and (min-width: 560px) {
+            :root {
+                --shell-max-width: min(95vw, 62rem);
+            }
+            .page-wrapper {
+                padding-block: 0.55rem;
+            }
+            .site-header {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.85rem;
+                text-align: left;
+            }
+            .site-logo {
+                width: 2.9rem;
+                margin: 0;
+            }
+            .site-title {
+                font-size: 1.15rem;
+            }
+            .site-subtitle {
+                margin-top: 0.08rem;
+                font-size: 0.76rem;
+                justify-content: flex-start;
+            }
+            .site-subtitle::before {
+                display: none;
+            }
+            .menu-panel {
+                padding: 0.65rem 0.85rem;
+            }
+            .panel-header {
+                padding-bottom: 0.4rem;
+                margin-bottom: 0.48rem;
+            }
+            .menu-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.48rem;
+            }
+            .bento-card {
+                min-height: 3.1rem;
+                padding: 0.45rem 0.7rem;
+                gap: 0.55rem;
+            }
+            .btn-icon-wrapper {
+                width: 2.15rem;
+                height: 2.15rem;
+            }
+            .btn-number {
+                display: none;
+            }
+            .btn-title {
+                font-size: 0.72rem;
+                line-height: 1.24;
+            }
+            .btn-meta {
+                display: none;
+            }
+            .btn-download {
+                padding: 0.32rem 0.54rem;
+                font-size: 0.64rem;
+                gap: 0.24rem;
+            }
+            .panel-hint {
+                display: none;
+            }
+        }
+
+        /* Aksesibilitas: Hormati pengaturan kurangi animasi perangkat */
+        @media (prefers-reduced-motion: reduce) {
+            .bg-float-item,
+            .site-header,
+            .menu-panel,
+            .bento-card,
+            .ripple {
+                animation: none !important;
+            }
+            .bento-card,
+            .bento-card::before,
+            .bento-card::after,
+            .btn-icon-wrapper,
+            .btn-download,
+            .download-icon-svg,
+            .toast-notice {
+                transition: none !important;
+            }
+            .bento-card::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <!-- Pola Titik Latar Belakang -->
+        <div class="bg-dot-pattern" aria-hidden="true"></div>
+
+        <!-- Ikon Teknologi Mengambang di Latar Belakang -->
+        <div class="bg-float-item text-2xl sm:text-3xl top-6 left-[6%]" style="animation-delay: 0s;" aria-hidden="true">&lt;/&gt;</div>
+        <div class="bg-float-item text-xl sm:text-2xl top-[20%] right-[8%]" style="animation-delay: 2s;" aria-hidden="true">010110</div>
+        <div class="bg-float-item text-3xl sm:text-4xl top-[42%] left-[4%]" style="animation-delay: 4s;" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></div>
+        <div class="bg-float-item text-2xl sm:text-3xl top-[62%] right-[6%]" style="animation-delay: 1s;" aria-hidden="true"><i class="fa-solid fa-wifi"></i></div>
+        <div class="bg-float-item text-3xl sm:text-4xl top-[82%] left-[8%]" style="animation-delay: 3s;" aria-hidden="true"><i class="fa-solid fa-cloud"></i></div>
+
+        <!-- WADAH KONTEN UTAMA -->
+        <div class="content-shell">
+
+            <!-- HEADER (Logo, Judul & Sub Bab Informatika – Fase D) -->
+            <header class="site-header">
+                <img src="https://cdn.phototourl.com/member/2026-10-20-301bf8f0-f5cd-4de0-a3fd-b9b3a2d0e3e0.png" alt="Logo Informatika Fun" class="site-logo">
+                <div>
+                    <h1 class="site-title">
+                        PERENCANAAN PEMBELAJARAN KELAS IX
+                    </h1>
+                    <p class="site-subtitle">
+                        Informatika – Fase D
+                    </p>
+                </div>
+            </header>
+
+            <!-- PANEL PEMBUNGKUS DAFTAR DOKUMEN -->
+            <section class="menu-panel" aria-label="Daftar Unduhan Perencanaan Pembelajaran Kelas IX">
+
+                <!-- Bilah Kepala Panel -->
+                <div class="panel-header">
+                    <h2 class="panel-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="8" y1="13" x2="16" y2="13"></line>
+                            <line x1="8" y1="17" x2="13" y2="17"></line>
+                        </svg>
+                        <span>Dokumen Perencanaan</span>
+                    </h2>
+                    <span class="panel-count">6 Berkas</span>
+                </div>
+
+                <!-- 6 TOMBOL UNDUH -->
+                <!-- Ganti nilai href="#unduh-..." dengan link file PDF/DOCX atau link Google Drive Anda -->
+                <main class="menu-grid">
+
+                    <!-- Tombol 1: Alur Tujuan Pembelajaran (Ikon Jalur/Alur) -->
+                    <a href="#unduh-atp" class="bento-card" data-doc-name="Alur Tujuan Pembelajaran" title="Unduh Alur Tujuan Pembelajaran">
+                        <div class="btn-icon-wrapper" aria-hidden="true">
+                            <span class="btn-number">01</span>
+                            <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="6" cy="19" r="2.5"></circle>
+                                <circle cx="18" cy="5" r="2.5"></circle>
+                                <path d="M8.5 19h4a3.5 3.5 0 0 0 0-7h-1a3.5 3.5 0 0 1 0-7h4"></path>
+                            </svg>
+                        </div>
+                        <div class="btn-text-wrap">
+                            <h3 class="btn-title">
+                                ALUR TUJUAN PEMBELAJARAN
+                            </h3>
+                            <p class="btn-meta">
+                                <span>ATP Informatika</span>
+                                <span class="btn-meta-dot" aria-hidden="true"></span>
+                                <span>Kelas IX Fase D</span>
+                            </p>
+                        </div>
+                        <span class="btn-download">
+                            <span>Unduh</span>
+                            <svg class="download-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"></path>
+                                <path d="m7 10 5 5 5-5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+                        </span>
+                    </a>
+
+                    <!-- Tombol 2: BAB 1 (Ikon Bohlam / Analisis Permasalahan & Problem Solving) -->
+                    <a href="#unduh-bab1" class="bento-card" data-doc-name="BAB 1: Analisis Permasalahan dan Problem Solving" title="Unduh Perencanaan BAB 1: Analisis Permasalahan dan Problem Solving">
+                        <div class="btn-icon-wrapper" aria-hidden="true">
+                            <span class="btn-number">02</span>
+                            <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                                <path d="M9 18h6"></path>
+                                <path d="M10 22h4"></path>
+                            </svg>
+                        </div>
+                        <div class="btn-text-wrap">
+                            <h3 class="btn-title">
+                                BAB 1: ANALISIS PERMASALAHAN DAN PROBLEM SOLVING
+                            </h3>
+                            <p class="btn-meta">
+                                <span>Perencanaan Pembelajaran</span>
+                                <span class="btn-meta-dot" aria-hidden="true"></span>
+                                <span>Bab 1</span>
+                            </p>
+                        </div>
+                        <span class="btn-download">
+                            <span>Unduh</span>
+                            <svg class="download-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"></path>
+                                <path d="m7 10 5 5 5-5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+                        </span>
+                    </a>
+
+                    <!-- Tombol 3: BAB 2 (Ikon Monitor & Smartphone / Perangkat Teknologi Digital) -->
+                    <a href="#unduh-bab2" class="bento-card" data-doc-name="BAB 2: Pemanfaatan Perangkat Teknologi Digital" title="Unduh Perencanaan BAB 2: Pemanfaatan Perangkat Teknologi Digital">
+                        <div class="btn-icon-wrapper" aria-hidden="true">
+                            <span class="btn-number">03</span>
+                            <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8"></path>
+                                <path d="M7.5 16v3"></path>
+                                <path d="M4.5 19h6"></path>
+                                <rect x="15" y="10" width="7" height="11" rx="1.5"></rect>
+                                <line x1="18.5" y1="18" x2="18.51" y2="18"></line>
+                            </svg>
+                        </div>
+                        <div class="btn-text-wrap">
+                            <h3 class="btn-title">
+                                BAB 2: PEMANFAATAN PERANGKAT TEKNOLOGI DIGITAL
+                            </h3>
+                            <p class="btn-meta">
+                                <span>Perencanaan Pembelajaran</span>
+                                <span class="btn-meta-dot" aria-hidden="true"></span>
+                                <span>Bab 2</span>
+                            </p>
+                        </div>
+                        <span class="btn-download">
+                            <span>Unduh</span>
+                            <svg class="download-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"></path>
+                                <path d="m7 10 5 5 5-5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+                        </span>
+                    </a>
+
+                    <!-- Tombol 4: BAB 3 (Ikon Pesan Ganda / Komunikasi & Kolaborasi di Ruang Digital) -->
+                    <a href="#unduh-bab3" class="bento-card" data-doc-name="BAB 3: Komunikasi dan Kolaborasi di Ruang Digital" title="Unduh Perencanaan BAB 3: Komunikasi dan Kolaborasi di Ruang Digital">
+                        <div class="btn-icon-wrapper" aria-hidden="true">
+                            <span class="btn-number">04</span>
+                            <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"></path>
+                                <path d="M14 9h6a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-5"></path>
+                            </svg>
+                        </div>
+                        <div class="btn-text-wrap">
+                            <h3 class="btn-title">
+                                BAB 3: KOMUNIKASI DAN KOLABORASI DI RUANG DIGITAL
+                            </h3>
+                            <p class="btn-meta">
+                                <span>Perencanaan Pembelajaran</span>
+                                <span class="btn-meta-dot" aria-hidden="true"></span>
+                                <span>Bab 3</span>
+                            </p>
+                        </div>
+                        <span class="btn-download">
+                            <span>Unduh</span>
+                            <svg class="download-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"></path>
+                                <path d="m7 10 5 5 5-5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+                        </span>
+                    </a>
+
+                    <!-- Tombol 5: BAB 4 (Ikon Perisai Centang / Keamanan Digital) -->
+                    <a href="#unduh-bab4" class="bento-card" data-doc-name="BAB 4: Keamanan Digital" title="Unduh Perencanaan BAB 4: Keamanan Digital">
+                        <div class="btn-icon-wrapper" aria-hidden="true">
+                            <span class="btn-number">05</span>
+                            <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <div class="btn-text-wrap">
+                            <h3 class="btn-title">
+                                BAB 4: KEAMANAN DIGITAL
+                            </h3>
+                            <p class="btn-meta">
+                                <span>Perencanaan Pembelajaran</span>
+                                <span class="btn-meta-dot" aria-hidden="true"></span>
+                                <span>Bab 4</span>
+                            </p>
+                        </div>
+                        <span class="btn-download">
+                            <span>Unduh</span>
+                            <svg class="download-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"></path>
+                                <path d="m7 10 5 5 5-5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+                        </span>
+                    </a>
+
+                    <!-- Tombol 6: BAB 5 (Ikon Kelompok Pengguna / Kolaborasi Digital Lanjutan) -->
+                    <a href="#unduh-bab5" class="bento-card" data-doc-name="BAB 5: Komunikasi dan Kolaborasi di Ruang Digital (Lanjutan)" title="Unduh Perencanaan BAB 5: Komunikasi dan Kolaborasi di Ruang Digital (Lanjutan)">
+                        <div class="btn-icon-wrapper" aria-hidden="true">
+                            <span class="btn-number">06</span>
+                            <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="btn-text-wrap">
+                            <h3 class="btn-title">
+                                BAB 5: KOMUNIKASI DAN KOLABORASI DI RUANG DIGITAL (LANJUTAN)
+                            </h3>
+                            <p class="btn-meta">
+                                <span>Perencanaan Pembelajaran</span>
+                                <span class="btn-meta-dot" aria-hidden="true"></span>
+                                <span>Bab 5</span>
+                            </p>
+                        </div>
+                        <span class="btn-download">
+                            <span>Unduh</span>
+                            <svg class="download-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"></path>
+                                <path d="m7 10 5 5 5-5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+                        </span>
+                    </a>
+
+                </main>
+
+                <!-- Petunjuk singkat pengguna -->
+                <p class="panel-hint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>Pilih tombol dokumen di atas untuk mengunduh perangkat pembelajaran.</span>
+                </p>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <p class="footer-text">
+                    INFORMATIKA FUN @ By: Riski Amalia, S.Pd
+                </p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Elemen Notifikasi Toast (muncul otomatis jika link masih sementara) -->
+    <div id="toastNotice" class="toast-notice" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="toastText">Tautan dokumen belum dipasang.</span>
+    </div>
+
+    <!-- JavaScript Interaktif: Efek Ripple & Notifikasi Link Sementara -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mengambil seluruh tombol .bento-card secara otomatis (berapapun jumlahnya)
+            const buttons = document.querySelectorAll('.bento-card');
+            const toast = document.getElementById('toastNotice');
+            const toastText = document.getElementById('toastText');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let toastTimer = null;
+
+            // Fungsi memunculkan pesan singkat di bagian bawah layar
+            function showToast(message) {
+                toastText.textContent = message;
+                toast.classList.add('is-visible');
+                if (toastTimer) {
+                    clearTimeout(toastTimer);
+                }
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('is-visible');
+                }, 3200);
+            }
+
+            // Fungsi efek gelombang (ripple) saat tombol ditekan/diklik
+            function createRipple(button, clientX, clientY) {
+                button.classList.add('is-pressed');
+
+                if (reducedMotion) return;
+
+                const oldRipple = button.querySelector('.ripple');
+                if (oldRipple) {
+                    oldRipple.remove();
+                }
+
+                const rect = button.getBoundingClientRect();
+                const posX = (clientX !== null) ? clientX - rect.left : rect.width / 2;
+                const posY = (clientY !== null) ? clientY - rect.top : rect.height / 2;
+
+                const circle = document.createElement('span');
+                const diameter = Math.max(button.clientWidth, button.clientHeight);
+                const radius = diameter / 2;
+
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${posX - radius}px`;
+                circle.style.top = `${posY - radius}px`;
+                circle.classList.add('ripple');
+
+                circle.addEventListener('animationend', () => {
+                    circle.remove();
+                });
+
+                button.appendChild(circle);
+            }
+
+            function releasePress(button) {
+                button.classList.remove('is-pressed');
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'mouse' && e.button !== 0) return;
+                    createRipple(button, e.clientX, e.clientY);
+                });
+
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach(evt => {
+                    button.addEventListener(evt, () => releasePress(button));
+                });
+
+                button.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        createRipple(button, null, null);
+                    }
+                });
+
+                button.addEventListener('keyup', () => releasePress(button));
+                button.addEventListener('blur', () => releasePress(button));
+
+                // Tampilkan pesan Toast jika href masih menggunakan tanda sementara (#unduh-...)
+                button.addEventListener('click', (e) => {
+                    const href = button.getAttribute('href') || '';
+                    if (href.startsWith('#unduh-')) {
+                        e.preventDefault();
+                        const docName = button.dataset.docName || 'dokumen ini';
+                        showToast(`Tautan unduhan untuk "${docName}" belum dipasang.`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
